@@ -1,0 +1,18 @@
+[ApiController]
+[Route("api/test")]
+public class TestController : ControllerBase
+{
+    private readonly IRedisService _redis;
+
+    public TestController(IRedisService redis)
+    {
+        _redis = redis;
+    }
+
+    [HttpGet("increment")]
+    public async Task<IActionResult> Increment()
+    {
+        var count = await _redis.IncrementAsync("test_key");
+        return Ok(new { count });
+    }
+}
